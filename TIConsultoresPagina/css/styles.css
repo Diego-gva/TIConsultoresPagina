@@ -1,0 +1,685 @@
+﻿/* ============================================================
+   TIConsultores — Estilos globales (versión unificada)
+   1. Variables  2. Reset/base  3. Utilidades  4. Componentes  5. Responsive
+   ============================================================ */
+
+/* 1) VARIABLES (colores del Manual de Marca) =================== */
+:root {
+  --brand-red: #931d2f;
+  --brand-orange: #e18c36;
+  --brand-gray: #565859;
+
+  --bg: #ffffff;
+  --bg-soft: #f5f4f1; /* gris cálido muy claro para secciones alternas */
+  --text: #2c2c2a;
+  --text-soft: #6b6d6e;
+  --border: #e6e4e1;
+
+  --radius: 12px;
+  --container: 1140px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* 2) RESET Y BASE ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Aller', system-ui, sans-serif;
+  /* tu tipografía de marca */
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* 3) UTILIDADES ============================================== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 4) COMPONENTES ============================================= */
+
+/* --- Botones --- */
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--brand-orange);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-red);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(147, 29, 47, 0.25);
+}
+
+.btn-outline-light {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background: #fff;
+  color: var(--brand-gray);
+}
+
+.hero .btn-outline-light {
+  border-color: var(--brand-red);
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.hero .btn-outline-light:hover {
+  background: transparent;
+  color: var(--brand-red);
+  box-shadow: none;
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  margin-top: 18px;
+}
+
+.btn-whatsapp:hover {
+  background: #1da851;
+  transform: translateY(-2px);
+}
+
+/* --- Header --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav a {
+  color: var(--brand-gray);
+  font-weight: 400;
+  transition: color 0.15s ease;
+}
+
+.nav a:hover {
+  color: var(--brand-red);
+}
+
+.nav-cta {
+  background: var(--brand-orange);
+  color: #fff !important;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.nav-cta:hover {
+  background: var(--brand-red);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 2px;
+  background: var(--brand-gray);
+}
+
+/* --- Hero (imagen de fondo) --- */
+/* --- Hero (fondo blanco, dos columnas) --- */
+.hero {
+  background: #fff;
+  padding: 90px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* texto | terminal */
+  gap: 56px;
+  align-items: center;
+}
+
+.hero-copy {
+  text-align: left;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--brand-orange);
+  border: 1px solid rgba(225, 140, 54, 0.35);
+  background: rgba(225, 140, 54, 0.08);
+  padding: 7px 16px;
+  border-radius: 999px;
+}
+
+.hero-title {
+  margin-top: 22px;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.1;
+  color: var(--brand-gray);
+  text-align: left;
+}
+
+.hero-subtitle {
+  margin: 20px 0 0;
+  max-width: 520px;
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  text-align: left;
+}
+
+.hero-actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 44px;
+  margin-top: 44px;
+}
+
+.stat-num {
+  color: var(--brand-red);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+/* Botón secundario para fondo claro */
+.btn-outline {
+  border-color: var(--brand-gray);
+  color: var(--brand-gray);
+}
+
+.btn-outline:hover {
+  background: var(--brand-gray);
+  color: #fff;
+}
+
+/* --- Secciones genéricas --- */
+.section {
+  padding: 90px 0;
+}
+
+.section-alt {
+  background: var(--bg-soft);
+}
+
+.section-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-orange);
+  text-align: center;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--brand-gray);
+  margin-top: 6px;
+}
+
+.section-lead {
+  text-align: center;
+  max-width: 620px;
+  margin: 16px auto 0;
+  color: var(--text-soft);
+}
+
+.subsection-title {
+  text-align: center;
+  color: var(--brand-gray);
+  font-size: 1.4rem;
+  margin: 56px 0 28px;
+}
+
+/* --- Tarjetas (rejilla reutilizable) --- */
+.cards-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cards-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cards-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 30px 26px;
+  border-radius: var(--radius);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.section-alt .card {
+  background: #fff;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: var(--brand-orange);
+}
+
+.card h3 {
+  color: var(--brand-red);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.card h4 {
+  color: var(--brand-red);
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--text-soft);
+}
+
+.card-sm {
+  padding: 22px 20px;
+}
+
+.card-accent {
+  border-top: 4px solid var(--brand-orange);
+}
+
+/* --- Misión y Visión con logo ISO --- */
+.mision-vision-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.mision-vision-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mision-vision-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.iso-logo {
+  max-width: 280px;
+  height: auto;
+}
+
+/* --- Cifras (banda gris de tu marca) --- */
+.cifras {
+  background: var(--brand-gray);
+  padding: 70px 0;
+  text-align: center;
+}
+
+.cifras-title {
+  color: #fff;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 44px;
+}
+
+.cifras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cifra-numero {
+  color: var(--brand-orange);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cifra-texto {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 8px;
+}
+
+/* --- Contacto --- */
+.contacto-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.form-cotizacion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-cotizacion label {
+  font-weight: 700;
+  color: var(--brand-gray);
+}
+
+.form-cotizacion input,
+.form-cotizacion textarea {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.form-cotizacion input:focus,
+.form-cotizacion textarea:focus {
+  outline: 2px solid var(--brand-orange);
+  border-color: transparent;
+}
+
+.form-cotizacion .btn {
+  margin-top: 10px;
+}
+
+.contacto-info {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px;
+}
+
+.contacto-info h3 {
+  color: var(--brand-gray);
+  margin-bottom: 16px;
+}
+
+.contacto-info p {
+  margin-bottom: 8px;
+}
+
+/* --- Footer --- */
+.site-footer {
+  background: var(--text);
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  padding: 28px 0;
+}
+
+.site-footer em {
+  color: var(--brand-orange);
+}
+
+/* 5) RESPONSIVE (móvil) ====================================== */
+@media (max-width: 880px) {
+  .cards-grid,
+  .cards-grid-2,
+  .cards-grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contacto-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mision-vision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .terminal {
+    transform: none;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    font-size: 13px;
+  }
+
+  .nav {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #fff;
+    padding: 20px 24px;
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+    display: none;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .cards-grid,
+  .cards-grid-2,
+  .cards-grid-3,
+  .cifras-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Terminal del hero ===== */
+.terminal {
+  position: relative;
+  width: 480px;
+  max-width: 100%;
+  background: #2d2d30;
+  border-radius: 16px;
+  padding: 22px 24px 26px;
+  transform: rotate(-3deg);
+  box-shadow: 14px 18px 0 -2px #fff,
+    26px 34px 0 -4px rgba(225, 140, 54, 0.15),
+    0 30px 60px rgba(0, 0, 0, 0.18);
+  font-family: 'Courier New', monospace;
+  color: #d6d6d6;
+  font-size: 14px;
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.red {
+  background: #ff5f56;
+}
+
+.dot.yellow {
+  background: #ffbd2e;
+}
+
+.dot.green {
+  background: #27c93f;
+}
+
+.term-title {
+  margin-left: 10px;
+  color: #8a8a8a;
+  font-size: 12px;
+}
+
+.line {
+  margin-bottom: 9px;
+  white-space: nowrap;
+}
+
+.prompt {
+  color: #fff;
+}
+
+.prompt .cmd {
+  color: var(--brand-orange);
+}
+
+.step {
+  color: var(--brand-orange);
+}
+
+.ok {
+  color: #5fc26a;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--brand-orange);
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.chart {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.chart-title {
+  font-size: 11px;
+  color: #8a8a8a;
+  margin-bottom: 14px;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 80px;
+}
+
+.bar {
+  flex: 1;
+  background: linear-gradient(to top, var(--brand-red), var(--brand-orange));
+  border-radius: 3px 3px 0 0;
+  transform-origin: bottom;
+  animation: grow 0.8s ease-out backwards;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
